@@ -83,7 +83,21 @@
     @media (max-width: 380px) { .mast, .tools { gap: 8px; } .tools button, .tools a { font-size: .74rem; } }
   </style>
   <link rel="stylesheet" href="/rain/sunbreak.css?v=3">
-<link rel="stylesheet" href="/folio.css"><link rel="stylesheet" href="/window.css"></head>
+<link rel="stylesheet" href="/folio.css"><link rel="stylesheet" href="/window.css"><style>
+.story[data-chapter="0"]{box-sizing:border-box;background:linear-gradient(105deg,#f4f3e9f5,#e4e9dcf0);color:#203433;padding:clamp(16px,2vw,38px);border:1px solid #63776d;box-shadow:5px 5px 0 #c6d3c5,6px 6px 0 #6e8077;text-shadow:none}
+.story[data-chapter="0"] h2{font-family:WenKai,serif;font-weight:500;color:#203433;white-space:nowrap;font-size:clamp(34px,4.5vw,80px)}
+.story[data-chapter="0"] em{color:#38564f;font-size:clamp(19px,2vw,36px)}
+.folio-imprint{display:flex;align-items:center;border-bottom:1px solid #96a59c;padding-bottom:12px;margin-bottom:16px;color:#334a41}
+.folio-imprint i{width:8px;height:13px;transform:skewY(-22deg);background:#638577}.folio-imprint i:nth-child(even){transform:skewY(22deg);background:#a7c3b4}.folio-imprint span{margin-left:auto;font:700 10px monospace;letter-spacing:.17em}
+.story .folio-topics{font:500 clamp(10px,.9vw,15px)/1.5 sans-serif;margin:12px 0 0;color:#3b5149}
+.story[data-chapter="0"] .entry{background:#213b34;color:#eff3e7;border:0;padding:9px 16px;font:600 14px/1.5 sans-serif;text-shadow:none}
+#passage-fx.book{display:flex;position:fixed;inset:0;z-index:99999;pointer-events:none;background:transparent;animation:none}
+#passage-fx.book:before,#passage-fx.book:after{display:none}
+#passage-fx .hinge{display:none}#passage-fx.book .hinge{display:block;flex:1;height:100%;transform-origin:left;background:linear-gradient(90deg,#d2decf,#edf0e6);border-left:1px solid #72867a;animation:swing-in .33s cubic-bezier(.3,.72,.22,1) both;animation-delay:calc(var(--leaf)*10ms)}
+#passage-fx.book .hinge:nth-child(even){background:linear-gradient(90deg,#a6baad,#d3dfd1)}
+@keyframes swing-in{from{transform:perspective(900px) rotateY(89deg)}to{transform:perspective(900px) rotateY(0)}}
+@media(max-width:740px){.story[data-chapter="0"]{width:min(80%,320px);padding:14px 18px}.folio-imprint{margin-bottom:8px;padding-bottom:7px}.story[data-chapter="0"] h2{font-size:clamp(32px,9vw,47px)}}
+</style></head>
 <body>
   <main id="rain-page">
     <h1 class="sr-only">一场雨 · Mizuki</h1>
@@ -99,7 +113,7 @@
 <button type="button" class="window-bell" aria-label="轻拨檐下的玻璃风铃"></button>
 <button type="button" class="turn-leaf" aria-label="翻一页，进入下一幕">翻一页 ↗</button>
 <div class="drag-zone" aria-hidden="true" hidden></div>
-        <section class="story" data-chapter="0" ><h2>優色雨铃</h2><em>yuushoku-amering</em><a class="entry" href="/portfolio/">打开作品集 <span>↗</span></a></section><section class="story" data-chapter="1" hidden><h2>文章</h2><em>Journal</em><a class="entry" href="/archive/">阅读文章 <span>↗</span></a></section><section class="story" data-chapter="2" hidden><h2>技能</h2><em>Skills</em><a class="entry" href="/skills/">浏览技能 <span>↗</span></a></section><section class="story" data-chapter="3" hidden><h2>关于我</h2><em>About</em><a class="entry" href="/about/">个人介绍 <span>↗</span></a></section><div class="sunwash" aria-hidden="true"></div>
+        <section class="story" data-chapter="0" ><div class="folio-imprint" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>AMERING</span></div><h2>優色雨铃</h2><em>yuushoku-amering</em><p class="folio-topics">用户研究　／　数据分析　／　产品设计</p><a class="entry" href="/portfolio/">展开作品集 <span>↗</span></a></section><section class="story" data-chapter="1" hidden><h2>文章</h2><em>Journal</em><a class="entry" href="/archive/">阅读文章 <span>↗</span></a></section><section class="story" data-chapter="2" hidden><h2>技能</h2><em>Skills</em><a class="entry" href="/skills/">浏览技能 <span>↗</span></a></section><section class="story" data-chapter="3" hidden><h2>关于我</h2><em>About</em><a class="entry" href="/about/">个人介绍 <span>↗</span></a></section><div class="sunwash" aria-hidden="true"></div>
         <div class="travel"><span>↓ &nbsp; 向下滚动</span>
           <progress max="1" value="0" aria-label="下落进度"></progress>
         </div>
@@ -107,7 +121,7 @@
     </section>
     <section class="sun-home" id="home" aria-labelledby="home-title" tabindex="-1">
       <div class="paper-head"><span>书签</span></div>
-<div class="spread"><div class="paper-copy"><small>作品集　 /　 PORTFOLIO</small><h2 id="home-title">雨铃的作品集</h2><p>这里是吕家欣（優色雨铃）的个人博客，收录社会学课程文章、用户研究与数据分析项目，也记录音乐、游戏和日常照片。</p><a class="book-link" href="/portfolio/">翻开立体绘本　↗</a></div>
+<div class="spread"><div class="paper-copy"><small>作品集　 /　 PORTFOLIO</small><h2 id="home-title">雨铃的作品集</h2><p>这里是吕家欣（優色雨铃）的个人博客，收录社会学课程文章、用户研究与数据分析项目，也记录音乐、游戏和日常照片。</p><a class="book-link" href="/portfolio/">展开作品集　↗</a></div>
 <figure><img src="/portfolio/assets/yuling-book-reading.webp" alt="雨铃坐着读书的原画"><figcaption>優色雨铃 <i>yuushoku-amering</i></figcaption></figure>
 <nav class="cases" aria-label="作品选读"><h3>作品选读</h3><a href="/portfolio/projects/mangrove.html"><small>春 · 社会调查</small>红树林社区共治研究 ↗</a><a href="/portfolio/projects/retail.html"><small>秋 · 数据分析</small>服饰零售数据分析 ↗</a><a href="/portfolio/projects/mio.html"><small>冬 · 产品交互</small>澪 · 多端语音助手 ↗</a></nav></div>
 <nav class="paper-foot" aria-label="博客栏目"><a href="/archive/">文章 ↗</a><a href="/skills/">技能 ↗</a><a href="/projects/">项目 ↗</a><a href="/about/">关于我 ↗</a><a href="/albums/">相册 ↗</a><a href="#rain-page">回到缘侧 ↑</a></nav></section>
