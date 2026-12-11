@@ -1225,7 +1225,7 @@ function stageChange(target,link){
   const gate = document.createElement('button');
   gate.type = 'button';
   gate.id = 'atlas-launch';
-  gate.setAttribute('aria-label', '向下滚动逐步展开，或点击直接进入雨铃的作品集');
+  gate.setAttribute('aria-label', '轻滚后自动展开，或点击直接进入雨铃的作品集');
   gate.innerHTML = '<canvas aria-hidden="true"></canvas><span class="atlas-furniture" aria-hidden="true"><span class="atlas-top"><b class="atlas-mark"><i></i>AMERING</b><span>雨铃 ／ PORTFOLIO</span></span><span class="atlas-bottom"><span class="atlas-title" lang="en"><small>work by </small><b>yuushoku amering</b></span><span class="atlas-action"><strong>下滚或点击展开</strong><small>SCROLL OR CLICK</small><b>↓</b></span></span></span>';
   if(matchMedia('(pointer: coarse)').matches){
     gate.querySelector('.atlas-action strong').textContent='上滑或轻触展开';
@@ -1411,9 +1411,10 @@ function stageChange(target,link){
   function scrub(pixels){
     if(!pixels)return;
     if(motionOff()){if(pixels>0)finish();return}
-    if(start!==null)requested=progress;
-    start=null;
-    requested=Math.max(0,Math.min(1,requested+pixels/Math.min(1350,Math.max(720,height*1.35))));
+    if(start!==null)return;
+    const travel=Math.min(1350,Math.max(720,height*1.35));
+    requested=Math.max(0,Math.min(1,requested+pixels/travel));
+    if(requested*travel>=Math.min(100,height*.11))start=performance.now()-progress*duration;
     if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
   }
   gate.addEventListener('wheel',event=>{
