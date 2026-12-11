@@ -422,7 +422,7 @@ html.atlas-locked,html.atlas-locked body{overflow:hidden;overscroll-behavior:non
 .report-axis,.report-bar>div{display:flex;justify-content:space-between;gap:8px}.report-axis{font:10px monospace;color:#4b625b;border-bottom:1px solid;padding-bottom:3px}
 .report-bar{margin:12px 0;font-size:14px}.report-bar b{font:700 14px monospace}.report-bar i{display:block;height:10px;background:repeating-linear-gradient(90deg,#ccd9d1 0 1px,transparent 1px 25%),#e0e6df;margin-top:4px}.report-bar u{display:block;height:100%;background:#32756c;border-right:3px solid #183f3b}
 .report-map{margin:0;display:grid;gap:1px;background:#a6b7ae;padding:1px}.report-map>div{display:grid;grid-template-columns:minmax(62px,26%) 1fr;align-items:stretch;background:#f2f3eb}.report-map dt,.report-map dd{padding:10px;margin:0;font-size:14px}.report-map dt{background:#c9ddd3;font-weight:750}.report-sheet footer{border-top:1px solid #96a89e;margin-top:16px;padding:10px 0 0;background:transparent;color:#475b53;font-size:12px;line-height:1.55}
-</style>
+@view-transition{navigation:auto}#atlas-launch{view-transition-name:folio-cover}::view-transition-group(folio-cover){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,.75,.18,1)}@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation-duration:.001s!important}}</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><filter id="ink-edge" x="-15%" y="-15%" width="140%" height="145%" color-interpolation-filters="sRGB">
 <feComponentTransfer in="SourceAlpha" result="matte"><feFuncA type="table" tableValues="0 .063 .207 .367 .52 .655 .78 .89 .963 .992 1"/></feComponentTransfer>
